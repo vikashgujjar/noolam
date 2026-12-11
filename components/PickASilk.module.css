@@ -1,0 +1,28 @@
+.section { padding-top: clamp(60px, 5.5vw, 100px); overflow: hidden; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 20px 60px; padding: 0 var(--gutter); }
+.head p { max-width: 500px; text-align: right; font-size: 20px; line-height: 1.65; color: #4f4944; }
+.dot { display: inline-grid; place-items: center; vertical-align: -6px; width: 26px; height: 26px; border-radius: 50%; background: #111; color: #fff; }
+.stage { --card: clamp(250px, 16.2vw, 330px); position: relative; height: calc(var(--card) * 1.52 + 250px); margin-top: 8px; cursor: grab; touch-action: pan-y; user-select: none; }
+.stage:active { cursor: grabbing; }
+.slot { position: absolute; top: 34px; left: 50%; width: var(--card); aspect-ratio: 1 / 1.52; perspective: 900px; }
+.card { position: relative; height: 100%; border-radius: 28px; color: var(--ink); background: var(--bg); box-shadow: 0 18px 34px -14px rgb(40 20 10 / .35); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .35s var(--ease), box-shadow .35s; }
+.card:hover { box-shadow: 0 30px 50px -16px rgb(40 20 10 / .5); }
+.card:active { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(.955); transition-duration: .12s; }
+.card::before { content: ""; position: absolute; inset: 14px; border: 1px dashed currentColor; border-radius: 18px; opacity: .5; }
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .28), transparent 55%); }
+.card:hover::after { opacity: 1; }
+.card h3 { position: absolute; top: 8.5%; inset-inline: 0; text-align: center; font-family: var(--font-anton), Impact, sans-serif; font-size: calc(var(--card) * .205); font-weight: 400; line-height: 1.04; letter-spacing: -.01em; text-transform: uppercase; }
+.card h3 span { display: block; white-space: nowrap; }
+.model { position: absolute; left: 50%; bottom: 11.5%; width: auto; height: 70%; max-width: none; transform: translateX(-50%) translateZ(34px); filter: drop-shadow(0 10px 12px rgb(30 10 0 / .3)); pointer-events: none; }
+.card:hover .model { animation: sway 2.4s ease-in-out infinite; }
+@keyframes sway { 50% { transform: translateX(-50%) translateZ(44px) rotate(1deg); } }
+.price { position: absolute; left: 8%; bottom: 6%; font-size: 17px; font-weight: 700; }
+.card .wish { position: absolute; top: 16px; right: 16px; width: 43px; height: 43px; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .15); transform: translateZ(40px); }
+.card .wish:hover { transform: translateZ(40px) scale(1.1); }
+.add { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 3.5px solid #fff; background: #111; color: #fff; transform: translateZ(40px); transition: transform .35s var(--ease), background .25s; }
+.add:hover { background: var(--maroon); transform: translateZ(40px) rotate(90deg) scale(1.06); }
+@media (max-width: 800px) {
+  .head { flex-direction: column; align-items: flex-start; }
+  .head p { text-align: left; font-size: 17px; }
+  .stage { height: calc(var(--card) * 1.52 + 130px); }
+}

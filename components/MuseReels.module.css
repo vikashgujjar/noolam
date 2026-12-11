@@ -1,0 +1,38 @@
+.section { padding: clamp(50px, 4vw, 80px) 0 clamp(30px, 3vw, 60px); overflow: hidden; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 60px; padding: 0 var(--gutter); }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
+.side p { max-width: 610px; text-align: right; font-size: 20px; line-height: 1.6; color: var(--muted); }
+.controls { display: flex; gap: 11px; }
+.pause { background: #17100e; border-color: #17100e; color: #fff; }
+
+.stage { --w: clamp(215px, 12.8vw, 270px); position: relative; height: calc(var(--w) * 1.78 + 90px); margin-top: 20px; cursor: grab; touch-action: pan-y; user-select: none; }
+.stage:active { cursor: grabbing; }
+.card { position: absolute; top: 30px; left: 50%; width: var(--w); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 22px; color: #fff; text-align: left; cursor: inherit; background: var(--deep); box-shadow: 0 26px 40px -22px rgb(40 15 10 / .55); }
+.card[data-centre="true"] { cursor: pointer; box-shadow: 0 0 0 1.5px #e3c27a, 0 30px 50px -20px rgb(40 15 10 / .6); }
+.card > img, .card > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.card::before { content: ""; position: absolute; z-index: 1; inset: 45% 0 0; background: linear-gradient(transparent, rgb(20 6 6 / .88)); }
+.top { position: absolute; z-index: 2; top: 18px; inset-inline: 18px; display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; }
+.top > span { display: flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 99px; background: rgb(25 10 10 / .6); text-transform: uppercase; }
+.top i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright); }
+.card[data-centre="true"] .top i { background: #ff4a55; }
+.play { position: absolute; z-index: 2; top: 46%; left: 50%; display: grid; place-items: center; width: 76px; height: 76px; padding-left: 4px; border-radius: 50%; background: rgb(255 246 232 / .9); color: #17100e; transform: translate(-50%, -50%) scale(.5); opacity: 0; transition: transform .4s var(--ease), opacity .3s; }
+.card[data-centre="true"] .play { transform: translate(-50%, -50%); opacity: 1; }
+.card[data-centre="true"]:hover .play { transform: translate(-50%, -50%) scale(1.1); }
+.text { position: absolute; z-index: 2; left: 23px; right: 16px; bottom: 27px; display: block; }
+.text small { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--gold-bright); }
+.text b { display: block; margin: 3px 0 5px; font-size: 25px; font-weight: 600; line-height: 1.12; letter-spacing: -.01em; }
+.text span { font-size: 14.5px; color: #e0d5cd; }
+.progress { position: absolute; z-index: 2; left: 23px; right: 23px; bottom: 15px; height: 3px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / .3); }
+.progress i { display: block; height: 100%; background: #e9b64f; transform: scaleX(0); transform-origin: 0 0; }
+
+.dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(18 5 8 / .95); }
+.dialog[open] { display: grid; place-items: center; animation: open .35s var(--ease); }
+@keyframes open { from { opacity: 0; transform: scale(.97); } }
+.dialog video { height: 100dvh; max-width: 100vw; aspect-ratio: 9 / 16; object-fit: contain; }
+.dialog > button { position: fixed; top: 20px; right: 20px; }
+
+@media (max-width: 900px) {
+  .head { flex-direction: column; align-items: flex-start; }
+  .side { align-items: flex-start; }
+  .side p { text-align: left; font-size: 17px; }
+}

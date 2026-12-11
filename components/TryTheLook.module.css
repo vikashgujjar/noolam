@@ -1,0 +1,87 @@
+.section { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 25vw, 500px); border-block: 1px solid var(--line); background: #fff; }
+/* The section holds still while the page scrolls through the looks; useCarousel sets its top. */
+@media (min-width: 1101px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .section { position: sticky; top: 0; }
+  .pin::after { content: ""; display: block; height: var(--travel); }
+}
+.stageWrap { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: max(780px, min(100svh, 1060px)); padding: 44px 0 calc(var(--ticker) + 18px); overflow: hidden; }
+.head { position: relative; padding: 0 var(--gutter); }
+.head > p:last-child { margin-top: 10px; max-width: 290px; font-size: 20px; line-height: 1.45; color: var(--muted); }
+.stage { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; }
+.stage:active { cursor: grabbing; }
+.model { position: absolute; bottom: calc(var(--ticker) + 84px); left: 50%; height: min(70%, 690px); transform-origin: 50% 94%; cursor: inherit; will-change: transform, filter; }
+.model img { width: auto; height: 100%; max-width: none; pointer-events: none; }
+.model::after { content: ""; position: absolute; z-index: -1; left: 4%; right: -22%; bottom: -14px; height: 30px; background: radial-gradient(closest-side, rgb(40 25 15 / .3), transparent); }
+.controls { position: relative; z-index: 12; display: flex; align-items: center; gap: 30px; margin-top: auto; padding: 0 var(--gutter); pointer-events: none; }
+.controls button { pointer-events: auto; padding: 10px; border-radius: 50%; transition: background .2s; }
+.controls button:hover { background: #f3efea; }
+.counter { width: min(330px, 40%); font-size: 14px; color: var(--muted); }
+.counter p { margin-top: 9px; text-align: center; }
+.bar { display: block; height: 1px; background: #d8d2cb; }
+.bar i { display: block; height: 2px; background: var(--ink); transition: transform .5s var(--ease); }
+.hint { display: flex; align-items: center; gap: 9px; margin-left: auto; font-size: 14px; color: var(--muted); }
+.hint::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--maroon); }
+
+.panel { position: relative; z-index: 13; display: flex; flex-direction: column; padding: 22px 28px calc(var(--ticker) + 22px); border-left: 1px solid var(--line); background: #fff; }
+.panel h3 { padding-bottom: 14px; font-size: 16px; font-weight: 400; color: #47413c; }
+.panel ol { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.panel li { flex: 1; display: grid; grid-template-columns: 76px 1fr auto auto; gap: 4px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); animation: rise .45s var(--ease) both; }
+.panel li:nth-child(2) { animation-delay: .04s; }
+.panel li:nth-child(3) { animation-delay: .08s; }
+.panel li:nth-child(4) { animation-delay: .12s; }
+.panel li:nth-child(5) { animation-delay: .16s; }
+.panel li:nth-child(6) { animation-delay: .2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.thumb { position: relative; width: 76px; height: 76px; overflow: hidden; border-radius: 3px; background: #ebe9e4; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb small { position: absolute; top: 2px; right: 5px; font-size: 11px; color: #4a443f; }
+.panel li div small { display: block; font-size: 11.5px; letter-spacing: .15em; text-transform: uppercase; color: #78716a; }
+.panel li div p { margin: 3px 0 2px; font-size: 16px; line-height: 1.3; }
+.panel li div span { font-size: 14.5px; color: #55504a; }
+.add { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #55504a; transition: background .2s, color .2s, transform .3s var(--ease); }
+.add:hover { background: var(--maroon); color: #fff; transform: rotate(90deg); }
+.bundle { display: flex; justify-content: space-between; align-items: center; padding: 16px 0 14px; font-size: 15px; white-space: nowrap; }
+.bundle small { display: block; font-size: 13px; color: #78716a; }
+.bundle s { margin-right: 5px; font-size: 14px; color: #78716a; }
+.bundle b { font-size: 20px; font-weight: 500; }
+.buy { display: flex; align-items: center; gap: 12px; }
+.buy > :first-child { padding-left: 28px; }
+.buy .bigWish { flex: none; width: 54px; height: 54px; border: 1px solid #cfc9c2; }
+
+@media (max-width: 1750px) {
+  .head > p:last-child { max-width: 215px; font-size: 17px; }
+  .panel { padding-inline: 22px; }
+  .panel li { grid-template-columns: 66px 1fr auto auto; column-gap: 10px; padding: 7px 0; }
+  .thumb { width: 66px; height: 66px; }
+  .panel li div small { font-size: 10.5px; letter-spacing: .1em; }
+  .panel li div p { margin-bottom: 0; font-size: 14.5px; line-height: 1.25; }
+  /* Price sits under the buttons, so rows keep one height however long the name is. */
+  .panel li { position: relative; }
+  .panel li > button { align-self: start; }
+  .panel li div span { position: absolute; right: 8px; bottom: 8px; font-size: 14px; }
+  .buy > :first-child { min-height: 58px; padding-left: 24px; font-size: 17px; gap: 12px; }
+}
+/* Shorter models on small laptops, so the intro text stays clear of them. */
+@media (min-width: 1101px) and (max-width: 1500px) {
+  .model { height: 61%; }
+}
+@media (max-width: 1100px) {
+  .section { grid-template-columns: minmax(0, 1fr); }
+  .hint { display: none; }
+  .stageWrap { min-height: 820px; padding-bottom: 18px; }
+  .model { bottom: 84px; height: 560px; }
+  .panel { padding: 26px var(--gutter) 40px; border: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .stageWrap { min-height: 760px; }
+  .head > p:last-child { max-width: none; font-size: 16px; }
+  .model { height: 470px; }
+  .controls { gap: 10px; }
+  .counter { flex: 1; width: auto; }
+  .panel li { column-gap: 10px; }
+}
+@media (max-width: 400px) {
+  .bundle { gap: 12px; }
+  .bundle p:first-child { white-space: normal; }
+  .buy > :first-child { flex: 1; min-width: 0; padding-left: 18px; gap: 8px; font-size: 15.5px; justify-content: space-between; }
+}

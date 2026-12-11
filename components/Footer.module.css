@@ -1,0 +1,9 @@
+.footer { color: #f2e6da; background: var(--deep); }
+.weave { display: grid; grid-template-columns: 1fr 2fr; gap: 30px 60px; padding: clamp(56px, 6vw, 110px) var(--gutter); }
+.weave h2 { color: var(--gold-bright); }
+.weave dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 44px; margin: 0; }
+.weave dt { font-size: 21px; font-weight: 600; }
+.weave dd { margin: 8px 0 0; font-size: 16px; line-height: 1.6; color: #cfb9ad; }
+.store { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 50px; padding: 30px var(--gutter) calc(var(--ticker) + 34px); border-top: 1px solid rgb(232 194 109 / .25); font-size: 15px; color: #cfb9ad; }
+.store p:last-child { margin-left: auto; }
+@media (max-width: 900px) { .weave, .weave dl { grid-template-columns: 1fr; } .store { padding-bottom: 34px; } .store p:last-child { margin-left: 0; } }

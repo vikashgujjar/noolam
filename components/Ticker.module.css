@@ -1,0 +1,12 @@
+.ticker { position: relative; background: var(--deep); color: #eadbd0; font-size: 18px; font-weight: 500; }
+.wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 12px; color: var(--deep); }
+.track { display: flex; overflow: hidden; height: var(--ticker); align-items: center; }
+.track ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; animation: slide 46s linear infinite; }
+.track:hover ul { animation-play-state: paused; }
+.track li { display: flex; align-items: center; gap: 8px; padding-right: 8px; white-space: nowrap; }
+.track b { color: var(--gold-bright); font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.track i { width: 8px; height: 8px; background: var(--gold); transform: rotate(45deg); margin-right: 3px; }
+@keyframes slide { to { transform: translateX(-100%); } }
+/* On large screens the strip stays pinned along the bottom, as in the store. */
+@media (min-width: 1000px) { .ticker { position: fixed; inset: auto 0 0; z-index: 40; } }
+@media (max-width: 600px) { .ticker { font-size: 15px; } }

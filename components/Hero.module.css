@@ -1,0 +1,22 @@
+.hero { position: relative; isolation: isolate; overflow: hidden; height: 100svh; min-height: 640px; max-height: 1500px; display: flex; align-items: flex-end; color: #fff; background: var(--deep); }
+.photo { object-fit: cover; object-position: 78% 50%; z-index: -2; translate: 0 calc(var(--p, 0) * 26svh); animation: settle 2.4s var(--ease) both; }
+@keyframes settle { from { transform: scale(1.06); } }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(75deg, rgb(30 10 6 / .78), rgb(30 10 6 / .35) 42%, transparent 62%), linear-gradient(0deg, rgb(30 10 6 / .6), transparent 40%); }
+.copy { padding: 0 var(--gutter) calc(var(--ticker) + 28px); max-width: 1180px; translate: 0 calc(var(--p, 0) * -14svh); opacity: calc(1 - 1.5 * var(--p, 0)); }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 99px; border: 1px solid rgb(226 184 104 / .6); background: rgb(50 26 14 / .6); color: #f4e4c8; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright); }
+.copy h1 { margin: 26px 0 22px; font-size: clamp(52px, 5.5vw, 108px); font-weight: 700; line-height: 1.02; letter-spacing: -.04em; text-shadow: 0 3px 18px rgb(20 5 0 / .45); }
+.line { max-width: 740px; font-size: clamp(17px, 1.1vw, 21px); font-weight: 500; line-height: 1.55; text-shadow: 0 1px 10px rgb(20 5 0 / .6); }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+@media (max-width: 999px) { .copy { padding-bottom: 44px; } .photo { object-position: 84% 50%; } }
+@media (max-width: 600px) { .pill { font-size: 11px; letter-spacing: .05em; padding: 7px 14px; } }
+@media (max-width: 360px) { .hero { min-height: 560px; } .copy h1 { margin: 18px 0 14px; font-size: 45px; } .copy { padding-bottom: 28px; } .actions { margin-top: 20px; gap: 10px; } }
+/* Phones held sideways */
+@media (max-height: 520px) and (max-width: 999px) {
+  .hero { min-height: 340px; }
+  .pill { display: none; }
+  .copy { padding-bottom: 22px; }
+  .copy h1 { margin: 0 0 10px; font-size: 44px; }
+  .line { font-size: 16px; line-height: 1.45; }
+  .actions { margin-top: 16px; }
+}

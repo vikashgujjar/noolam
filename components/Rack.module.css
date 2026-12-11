@@ -1,0 +1,46 @@
+.section { position: relative; display: flex; flex-direction: column; min-height: max(820px, min(100svh, 1040px)); padding: clamp(36px, 5svh, 70px) 0 calc(var(--ticker) + 24px); overflow: hidden; }
+.head { padding: 0 16px; text-align: center; transition: opacity .4s; }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.filters button { display: inline-flex; align-items: center; gap: 9px; height: 49px; padding: 0 12px 0 18px; border-radius: 99px; border: 1px solid #efdcb8; background: #fff; font-size: 17px; font-weight: 500; box-shadow: 0 8px 18px -10px rgb(143 26 45 / .25); transition: background .3s, color .3s; }
+.filters button:hover { background: var(--ivory); }
+.filters span { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 99px; background: var(--ivory); color: var(--maroon); font-size: 13.5px; font-weight: 600; }
+.filters button[aria-pressed="true"] { color: #fff; font-weight: 600; background: var(--maroon); border-color: #e9c67a; box-shadow: 0 0 0 4px #fff, 0 0 0 5px #8a6a52; }
+.filters button[aria-pressed="true"] span { background: #fff; }
+
+.rack { flex: 1; margin-top: clamp(30px, 5svh, 64px); transition: filter .5s var(--ease), opacity .5s; }
+.rail { --piece: clamp(380px, min(25vw, 49svh), 480px); position: relative; width: min(1400px, calc(100% - 2 * var(--gutter))); height: calc(var(--piece) * 1.03); margin: 0 auto; perspective: 1500px; }
+.rod { position: absolute; z-index: 0; top: 0; inset-inline: 0; height: 10px; border-radius: 9px; background: linear-gradient(#8f8f8f, #f7f7f7 30%, #c9c9c9 55%, #7c7c7c); box-shadow: 0 5px 8px -3px rgb(0 0 0 / .25); transition: scale .9s var(--ease); }
+.rod[data-in="false"] { scale: 0 1; }
+.rod::before, .rod::after { content: ""; position: absolute; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #bdbdbd 45%, #7d7d7d); }
+.rod::before { left: -6px; }
+.rod::after { right: -6px; }
+.hanger { position: absolute; top: 0; left: 50%; width: 150px; height: 100%; margin-left: -75px; perspective: 1400px; pointer-events: none; transition: transform .75s var(--ease), opacity .45s; }
+.hanger[data-on="true"] { pointer-events: auto; }
+.hanger[data-on="false"] { opacity: 0; visibility: hidden; transition: transform .75s var(--ease), opacity .45s .2s, visibility 0s .75s; }
+.hanger img { position: absolute; top: 1px; left: 50%; width: var(--piece); height: var(--piece); max-width: none; margin-left: calc(var(--piece) / -2); transform-origin: 50% 0; transform: rotateY(40deg) scale(.88); filter: drop-shadow(0 10px 10px rgb(50 30 10 / .16)); transition: transform .6s var(--ease), filter .4s; pointer-events: none; }
+.hanger[data-active="true"] img { transform: rotateY(0) scale(1); filter: drop-shadow(0 18px 16px rgb(50 30 10 / .24)); }
+.hanger:focus-visible { outline-offset: -2px; }
+.caption { text-align: center; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: #77706a; }
+.forTouch { display: none; }
+.caption[data-show="true"] { color: #3b3531; }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding: 14px var(--gutter) 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6f6861; transition: opacity .4s; }
+
+.section[data-detail="true"] .head, .section[data-detail="true"] .foot { opacity: 0; }
+.section[data-detail="true"] .rack { filter: blur(13px); opacity: .5; }
+
+@media (max-width: 999px) {
+  .section { min-height: 820px; padding-bottom: 26px; }
+  .filters button { height: 42px; font-size: 15px; padding: 0 8px 0 14px; }
+}
+@media (max-width: 600px) {
+  .rail { --piece: 350px; }
+}
+@media (hover: none), (max-width: 700px) {
+  .scroller { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .rail { min-width: var(--need); height: calc(var(--piece) * 1.03 + 10px); padding-top: 5px; overflow: clip; }
+  .rod { top: 5px; inset-inline: 12px; }
+  .hanger { top: 5px; }
+  .forMouse { display: none; }
+  .forTouch { display: inline; }
+}
