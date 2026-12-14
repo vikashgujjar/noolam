@@ -22,3 +22,4 @@
   .controls .cart { min-height: 52px; font-size: 16px; }
 }
 @media (max-width: 360px) { .controls .cart { padding: 8px 22px; } }
+.info h3 a:hover { color: var(--maroon); }

@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { hrefForId } from "@/lib/catalog";
 import { useRef } from "react";
 import type { CSSProperties } from "react";
 import { looks } from "@/lib/data";
@@ -109,7 +111,9 @@ export function TryTheLook() {
                 </span>
                 <div>
                   <small>NOOLAM · {p.kind}</small>
-                  <p>{p.name}</p>
+                  <p>
+                    <Link href={hrefForId(p.id)}>{p.name}</Link>
+                  </p>
                   <span>{rupees(p.price)}</span>
                 </div>
                 <WishButton item={p} size={17} />

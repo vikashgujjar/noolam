@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { hrefForId } from "@/lib/catalog";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { sizes } from "@/lib/data";
@@ -87,6 +89,9 @@ export function RackDetail({ item, fromX, onClose, onStep }: Props) {
           See availability
         </button>
         {availability && <p className={styles.note}>This is a demo collection, so live stock isn’t connected yet.</p>}
+        <Link href={hrefForId(item.id)} className={styles.link}>
+          View full details
+        </Link>
       </div>
     </div>
   );

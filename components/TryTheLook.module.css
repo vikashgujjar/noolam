@@ -85,3 +85,4 @@
   .bundle p:first-child { white-space: normal; }
   .buy > :first-child { flex: 1; min-width: 0; padding-left: 18px; gap: 8px; font-size: 15.5px; justify-content: space-between; }
 }
+.panel li p a:hover { color: var(--maroon); text-decoration: underline; text-underline-offset: 3px; }

@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { hrefForId } from "@/lib/catalog";
 import { useRef } from "react";
 import { bridals } from "@/lib/data";
 import { rupees } from "@/lib/money";
@@ -67,7 +69,9 @@ export function Bridal() {
       </div>
 
       <div className={styles.info} key={saree.id} aria-live="polite">
-        <h3>{saree.name}</h3>
+        <h3>
+          <Link href={hrefForId(saree.id)}>{saree.name}</Link>
+        </h3>
         <p>{saree.note}</p>
         <p className={styles.price}>
           {rupees(saree.price)}

@@ -2,12 +2,12 @@ export type Item = { id: string; name: string; price: number; img: string };
 
 /* ---------- Six Moods ---------- */
 export const moods = [
-  { name: "Wedding Edit", img: "/images/mood1.webp", href: "#bridal" },
-  { name: "Kanchipuram Icons", img: "/images/mood2.webp", href: "#silk" },
-  { name: "Banarasi Heirlooms", img: "/images/mood3.webp", href: "#rack" },
-  { name: "Festive Radiance", img: "/images/mood4.webp", href: "#look" },
-  { name: "Zari Signatures", img: "/images/mood5.webp", href: "#rack" },
-  { name: "Bridal Élan", img: "/images/mood6.webp", href: "#bridal" },
+  { name: "Wedding Edit", img: "/images/mood1.webp", href: "/shop/bridal" },
+  { name: "Kanchipuram Icons", img: "/images/mood2.webp", href: "/shop/silk-sarees" },
+  { name: "Banarasi Heirlooms", img: "/images/mood3.webp", href: "/shop/zari-brocade" },
+  { name: "Festive Radiance", img: "/images/mood4.webp", href: "/shop/half-sarees" },
+  { name: "Zari Signatures", img: "/images/mood5.webp", href: "/shop/checked-sarees" },
+  { name: "Bridal Élan", img: "/images/mood6.webp", href: "/shop/bridal" },
 ];
 
 /* ---------- Try the Look ---------- */

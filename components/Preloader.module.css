@@ -1,0 +1,55 @@
+/* Full-screen welcome. It lifts away as a curtain with a curved hem once the page is ready. */
+.loader {
+  --s: 1;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(34px * var(--s));
+  color: #f6e3b8;
+  background: radial-gradient(55% 45% at 50% 42%, rgb(143 26 45 / .55), transparent 72%), var(--deep);
+  border-bottom: 2px solid transparent;
+  transition: transform .95s cubic-bezier(.7, 0, .2, 1), border-radius .95s cubic-bezier(.7, 0, .2, 1), border-color .3s;
+  /* Without scripts it still steps aside on its own. */
+  animation: give-way .01s 9s forwards;
+}
+@keyframes give-way { to { visibility: hidden; } }
+.loader[data-leaving="true"] { pointer-events: none; transform: translateY(-104%); border-radius: 0 0 50% 50% / 0 0 160px 160px; border-color: var(--gold); }
+.loader[data-leaving="true"] > * { opacity: 0; transform: translateY(-40px); transition: opacity .5s, transform .8s var(--ease); }
+
+/* Keep the page still while the welcome is up. */
+:global(html:has([data-preloader]:not([data-leaving="true"]))) { overflow: hidden; }
+
+.mark { position: relative; width: calc(184px * var(--s)); }
+.arch { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 18px rgb(211 160 66 / .35)); }
+.outer, .inner { fill: none; stroke: url(#loader-gold); stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.3s cubic-bezier(.6, 0, .2, 1) forwards; }
+.outer { stroke-width: 1.6; }
+.inner { stroke-width: .9; opacity: .6; animation-delay: .25s; }
+.finial { fill: #d9a344; opacity: 0; transform-origin: 101px 18px; animation: bloom .6s .95s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bloom { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+
+.logo { position: absolute; left: 50%; top: 61%; transform: translate(-50%, -50%) scale(var(--s)); opacity: 0; animation: rise .8s .45s var(--ease) forwards; }
+.logo :global(.logo b) { font-size: 27px; }
+.logo :global(.logo small) { font-size: 7.5px; }
+.logo :global(.logo svg) { width: 52px; height: 28px; animation: glow 2.4s 1.1s ease-in-out infinite alternate; }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, -38%) scale(var(--s)); } to { opacity: 1; transform: translate(-50%, -50%) scale(var(--s)); } }
+@keyframes glow { to { filter: drop-shadow(0 0 7px rgb(240 207 131 / .9)); } }
+
+.thread { width: min(270px, 70vw); opacity: 0; animation: fade .8s .5s forwards; }
+@keyframes fade { to { opacity: 1; } }
+.line { position: relative; display: block; height: 1px; background: rgb(232 194 109 / .22); }
+.line::before, .line::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+.line::before { left: -12px; }
+.line::after { right: -12px; }
+.line i { position: absolute; inset: -.5px 0; background: linear-gradient(90deg, #b87d25, #f3d88f); box-shadow: 0 0 10px rgb(240 207 131 / .8); transform: scaleX(var(--progress, 0)); transform-origin: 0 50%; }
+.thread p { display: flex; justify-content: space-between; margin-top: 14px; font-size: 11.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #cfb9ad; }
+.thread b { display: inline-block; min-width: 2.2ch; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: var(--gold-bright); }
+
+@media (max-height: 560px) { .loader { --s: .68; } }
+
+/* Already played in this tab (set by an inline script in the layout before first paint). */
+:global(html[data-seen]) .loader { display: none; }

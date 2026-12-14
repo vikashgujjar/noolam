@@ -1,0 +1,15 @@
+.wrap { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: center; width: min(1320px, 100%); margin: 0 auto; padding: 132px var(--gutter) clamp(50px, 6vw, 100px); }
+.photo { position: relative; overflow: hidden; align-self: stretch; min-height: 640px; border: 1.5px solid #d9b160; border-radius: 999px 999px 30px 30px / 34% 34% 30px 30px; box-shadow: 0 40px 70px -40px rgb(60 20 10 / .6); }
+.photo img { object-fit: cover; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(30 8 12 / .85)); }
+.photo blockquote { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; margin: 0; padding: 36px; text-align: center; color: #fff; }
+.photo blockquote p { font-family: "Bodoni MT", Didot, Georgia, serif; font-size: clamp(22px, 1.8vw, 30px); line-height: 1.3; }
+.photo cite { display: block; margin-top: 10px; font-size: 12.5px; font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-bright); }
+.panel { width: min(520px, 100%); justify-self: center; }
+.panel :global(.title) { font-size: clamp(38px, 3.4vw, 58px); }
+.intro { margin: 10px 0 28px; font-size: 17px; color: var(--muted); }
+.footer { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15.5px; text-align: center; color: var(--muted); }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: 1fr; padding-top: 112px; }
+  .photo { display: none; }
+}

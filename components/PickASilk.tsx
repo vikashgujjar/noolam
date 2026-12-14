@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { hrefForId } from "@/lib/catalog";
 import type { CSSProperties, PointerEvent } from "react";
 import { silks } from "@/lib/data";
 import { rupees } from "@/lib/money";
@@ -55,7 +57,7 @@ export function PickASilk() {
           <span className={styles.dot}>
             <Icon name="plus" size={15} strokeWidth={2.6} />
           </span>{" "}
-          to drop a saree into your bag.
+          to drop a saree into your bag, or open a card for the full story.
         </p>
       </header>
 
@@ -85,6 +87,8 @@ export function PickASilk() {
                 className={styles.model}
               />
               <p className={styles.price}>{rupees(s.price)}</p>
+              {/* The whole card opens the saree's page; a drag across it doesn't (see useCarousel). */}
+              <Link href={hrefForId(s.id)} className={styles.open} draggable={false} aria-label={`View ${s.name}, ${rupees(s.price)}`} />
               <WishButton item={s} className={styles.wish} />
               <button
                 type="button"

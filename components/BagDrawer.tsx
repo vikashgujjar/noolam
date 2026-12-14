@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+import { hrefForId } from "@/lib/catalog";
 import { silks } from "@/lib/data";
 import { rupees } from "@/lib/money";
 import styles from "./BagDrawer.module.css";
@@ -56,12 +58,12 @@ export function BagDrawer() {
       <Arch icon={icon} />
       <h2>{title}</h2>
       <p>{text}</p>
-      <a href="#rack" className="btn btn-maroon" onClick={close}>
-        Browse the Rack
+      <Link href="/shop" className="btn btn-maroon" onClick={close}>
+        Shop the collection
         <i>
           <Icon name="upRight" size={17} />
         </i>
-      </a>
+      </Link>
       <h3>Begin with a silk</h3>
       <ul className={styles.picks}>
         {suggestions.map((s) => (
@@ -116,14 +118,18 @@ export function BagDrawer() {
                   <li key={w.id}>
                     <Image src={w.img} alt="" width={160} height={200} sizes="90px" data-photo={photo(w.img)} />
                     <div>
-                      <p>{w.name}</p>
+                      <p>
+                        <Link href={hrefForId(w.id)} onClick={close}>
+                          {w.name}
+                        </Link>
+                      </p>
                       <b>{rupees(w.price)}</b>
                       <div className={styles.row}>
                         {/* Rack pieces need a size, so they go to the bag from the rack itself. */}
                         {w.id.startsWith("rack-") ? (
-                          <a href="#rack" className={styles.add} onClick={close}>
+                          <Link href={hrefForId(w.id)} className={styles.add} onClick={close}>
                             Choose a size
-                          </a>
+                          </Link>
                         ) : (
                           <button type="button" className={styles.add} onClick={() => addToBag(w)}>
                             Add to bag
@@ -148,7 +154,11 @@ export function BagDrawer() {
                   <li key={l.id}>
                     <Image src={l.img} alt="" width={160} height={200} sizes="90px" data-photo={photo(l.img)} />
                     <div>
-                      <p>{l.name}</p>
+                      <p>
+                        <Link href={hrefForId(l.id)} onClick={close}>
+                          {l.name}
+                        </Link>
+                      </p>
                       <b>{rupees(l.price * l.qty)}</b>
                       <div className={styles.row}>
                         <span className={styles.qty}>
@@ -182,13 +192,18 @@ export function BagDrawer() {
               </span>
               <b>{rupees(total)}</b>
             </p>
-            <button type="button" className="btn btn-maroon" onClick={close}>
-              Continue browsing
-              <i>
-                <Icon name="right" size={17} />
-              </i>
-            </button>
-            <small>This is a demo store, so checkout isn’t connected.</small>
+            <div className={styles.actions}>
+              <Link href="/cart" className="btn btn-plain" onClick={close}>
+                View bag
+              </Link>
+              <Link href="/checkout" className="btn btn-maroon" onClick={close}>
+                Checkout
+                <i>
+                  <Icon name="right" size={17} />
+                </i>
+              </Link>
+            </div>
+            <small>Free shipping on orders over ₹5,000 · Demo store, no payment is taken</small>
           </footer>
         )}
       </div>

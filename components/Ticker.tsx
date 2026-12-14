@@ -10,7 +10,7 @@ const items = [
 
 export function Ticker() {
   return (
-    <div className={styles.ticker}>
+    <div className={styles.ticker} data-ticker>
       <svg className={styles.wave} viewBox="0 0 1600 14" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 8C260 14 420 10 700 5S1250 2 1600 9V14H0Z" fill="currentColor" />
       </svg>

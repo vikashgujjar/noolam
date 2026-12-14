@@ -10,7 +10,7 @@ export function Hero() {
         alt="A grand saree showroom: mannequins in Kanjivaram silk between carved wooden shelves stacked with folded sarees"
         fill
         preload
-        quality={88}
+        quality={80}
         sizes="(max-aspect-ratio: 2/1) 240vh, 100vw"
         className={styles.photo}
       />

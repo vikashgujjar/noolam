@@ -1,5 +1,10 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
+import { getImageProps } from "next/image";
 import { moods } from "@/lib/data";
+
+/** SVG <image> can't use next/image, so ask the optimiser for one sharp-enough size (arches are at most ~300px wide). */
+const archPhoto = (src: string) => getImageProps({ src, alt: "", width: 300, height: 510, quality: 75 }).props.src;
 import styles from "./SixMoods.module.css";
 
 const outer =
@@ -24,7 +29,7 @@ export function SixMoods() {
       <ul className={styles.arches} data-scroll>
         {moods.map((m, i) => (
           <li key={m.name} data-reveal style={{ "--i": i } as CSSProperties}>
-            <a href={m.href}>
+            <Link href={m.href}>
               <svg viewBox="0 0 202 345" aria-hidden="true">
                 <defs>
                   <clipPath id={`arch-${i}`}>
@@ -32,14 +37,14 @@ export function SixMoods() {
                   </clipPath>
                 </defs>
                 <g clipPath={`url(#arch-${i})`}>
-                  <image href={m.img} x="8" y="24" width="187" height="317" preserveAspectRatio="xMidYMid slice" className={styles.photo} />
+                  <image href={archPhoto(m.img)} x="8" y="24" width="187" height="317" preserveAspectRatio="xMidYMid slice" className={styles.photo} />
                 </g>
                 <path d={inner} className={styles.inner} />
                 <path d={outer} className={styles.outer} />
                 <path d={finial} className={styles.finial} />
               </svg>
               <span>{m.name}</span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

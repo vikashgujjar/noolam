@@ -26,3 +26,7 @@
   .head p { text-align: left; font-size: 17px; }
   .stage { height: calc(var(--card) * 1.52 + 130px); }
 }
+/* Stretched link: the whole card opens the product page, under the heart and plus buttons. */
+.open { position: absolute; inset: 0; z-index: 1; border-radius: inherit; cursor: pointer; -webkit-user-drag: none; }
+.open:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 4px; }
+.add, .wish { z-index: 2; }

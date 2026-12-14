@@ -1,0 +1,20 @@
+.grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; }
+.store { overflow: hidden; border-radius: 26px; background: linear-gradient(170deg, var(--maroon), var(--deep)); color: #e9dccf; }
+.photo { position: relative; aspect-ratio: 16 / 10; }
+.photo img { object-fit: cover; }
+.info { display: grid; gap: 14px; padding: clamp(22px, 3vw, 34px); }
+.info h2 { font-family: "Bodoni MT", Didot, Georgia, serif; font-size: 30px; font-weight: 400; color: #fff; }
+.info ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.info li { display: flex; gap: 12px; align-items: center; }
+.info li svg { flex: none; color: var(--gold-bright); }
+.info a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+.info p { line-height: 1.6; }
+.quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: clamp(28px, 4vw, 56px); }
+.quick a { display: grid; gap: 6px; padding: 22px; border: 1px solid #ecdcb9; border-radius: 20px; background: #fffcf6; transition: border-color .2s, transform .3s var(--ease); }
+.quick a:hover { border-color: var(--gold); transform: translateY(-3px); }
+.quick i { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 6px; border-radius: 50%; background: #fff3dc; color: var(--maroon); }
+.quick b { font-size: 18px; }
+.quick span { font-size: 15px; color: var(--muted); }
+@media (max-width: 900px) {
+  .grid, .quick { grid-template-columns: 1fr; }
+}
